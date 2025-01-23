@@ -28,6 +28,7 @@ const Modal = forwardRef(
 
     function handleCloseModal() {
       dialog.current.close();
+      document.body.style.overflow = "auto";
     }
 
     return createPortal(
@@ -59,7 +60,11 @@ const Modal = forwardRef(
           "
           >
             {isCancel && (
-              <Button type="cancel" additionalClasses="h-9 py-0">
+              <Button
+                type="cancel"
+                additionalClasses="h-9 py-0"
+                onClick={handleCloseModal}
+              >
                 Cancel
               </Button>
             )}
